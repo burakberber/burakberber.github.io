@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIMA vs ARIMAX for demand forecasting | Burak Berber</title>
+<meta name="description" content="Compare forecast errors on ordinary days and promotion days. See when a promotion calendar helps and when it hurts.">
+<link rel="canonical" href="https://burakberber.github.io/forecast-error.html">
+<meta property="og:type" content="website"><meta property="og:title" content="ARIMA vs ARIMAX for demand forecasting | Burak Berber">
+<meta property="og:description" content="Compare forecast errors on ordinary days and promotion days. See when a promotion calendar helps and when it hurts."><meta property="og:url" content="https://burakberber.github.io/forecast-error.html">
+<link rel="stylesheet" href="site.css"></head><body>
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Burak Berber</a><nav><a href="./#examples">Examples</a><a href="https://github.com/burakberber">GitHub ↗</a></nav></header>
+<main><article class="article"><div class="eyebrow">04 &nbsp; / &nbsp; Data science · Python</div>
+<h1>ARIMA vs ARIMAX for demand forecasting</h1><p>Would you add a promotion calendar to a daily sales forecast? Compare two sets of illustrative one-day-ahead forecasts for the same six days. The last two days had scheduled promotions.</p>
+<div class="demo"><h2>Try a sample</h2><label>Evaluation period<select id="sample"><option>All six days</option><option>Four ordinary days</option><option>Two promotion days</option></select></label>
+<output id="result" aria-live="polite"></output></div>
+<h2>How it works</h2><pre><code>from statistics import mean
+
+actual = [50, 52, 48, 54, 80, 90]
+arima  = [49, 53, 50, 52, 56, 62]
+arimax = [54, 55, 52, 51, 78, 86]
+
+def mae(predicted, days):
+    return mean(abs(actual[d] - predicted[d]) for d in days)
+
+for days in (range(6), range(4), range(4, 6)):
+    print(mae(arima, days), mae(arimax, days))</code></pre>
+<p>The calendar helps on promotion days and hurts on ordinary days in this example. A single average hides that difference. How often you run promotions affects which model looks better overall.</p><p>These are synthetic forecasts for practicing evaluation. The code scores fixed predictions. In a real backtest, refit both models at each forecast date using only the history available then. Give ARIMAX only promotions already scheduled at that point. Compare the same dates and horizons across models.</p>
+<div class="links"><a href="https://github.com/burakberber/burakberber.github.io">View burakberber.github.io on GitHub ↗</a><a href="https://github.com/scikit-learn/scikit-learn/discussions/26867#discussioncomment-20889013">Read the forecasting discussion ↗</a></div></article></main>
+<footer><span>Burak Berber · İzmir</span><a href="https://github.com/burakberber">github.com/burakberber ↗</a></footer>
+<script>const sample=document.querySelector('#sample'), result=document.querySelector('#result');function run(){const i=sample.selectedIndex;const y=[50,52,48,54,80,90],a=[49,53,50,52,56,62],b=[54,55,52,51,78,86],days=[[0,1,2,3,4,5],[0,1,2,3],[4,5]][i];const mae=p=>days.reduce((s,d)=>s+Math.abs(y[d]-p[d]),0)/days.length;result.textContent='Mean absolute error in units per day. ARIMA '+mae(a).toFixed(2)+' · ARIMAX '+mae(b).toFixed(2)+'. '+(mae(a)<mae(b)?'ARIMA':'ARIMAX')+' has the smaller error.';}sample.onchange=run;run()</script></body></html>
