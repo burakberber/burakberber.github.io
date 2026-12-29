@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculate conversion rates with a SQL left join | Burak Berber</title>
+<meta name="description" content="Keep assigned users who never generated an event in your denominator. Compare three synthetic purchase histories.">
+<link rel="canonical" href="https://burakberber.github.io/conversion-sql.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Calculate conversion rates with a SQL left join | Burak Berber">
+<meta property="og:description" content="Keep assigned users who never generated an event in your denominator. Compare three synthetic purchase histories."><meta property="og:url" content="https://burakberber.github.io/conversion-sql.html">
+<link rel="stylesheet" href="site.css"></head><body>
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Burak Berber</a><nav><a href="./#examples">Examples</a><a href="https://github.com/burakberber">GitHub ↗</a></nav></header>
+<main><article class="article"><div class="eyebrow">03 &nbsp; / &nbsp; Data engineering · SQL</div>
+<h1>Calculate conversion rates with a SQL left join</h1><p>Imagine assigning 100 people to a checkout experiment. Only 80 appear in the event log and 12 make a purchase. Counting only those with activity changes the reported rate from 12% to 15%.</p>
+<div class="demo"><h2>Try a sample</h2><label>People with recorded activity out of 100 assigned<select id="sample"><option>80</option><option>50</option><option>100</option></select></label>
+<output id="result" aria-live="polite"></output></div>
+<h2>How it works</h2><pre><code>SELECT a.arm,
+  1.0 * COUNT(DISTINCT e.unit_id)
+      / COUNT(DISTINCT a.unit_id) AS rate
+FROM assignments a
+LEFT JOIN events e
+  ON a.unit_id = e.unit_id
+ AND a.experiment = e.experiment
+ AND e.outcome = &#x27;purchase&#x27;
+GROUP BY a.arm</code></pre>
+<p>This illustrative schema assumes one experiment, a fixed observation window and one arm per user. Keep the purchase filter inside the join. A filter on the event table in the WHERE clause would drop the unmatched assignments.</p><p>The EvoDOM pipeline uses SQLite, Parquet and Athena SQL. Its Python analysis reads a separate assignment file and checks the experiment window. Validate data completeness before interpreting missing events as non-purchases.</p>
+<div class="links"><a href="https://github.com/burakberber/evodom">View evodom on GitHub ↗</a><a href="https://github.com/burakberber/evodom/tree/main/cloud">Pipeline and analysis ↗</a></div></article></main>
+<footer><span>Burak Berber · İzmir</span><a href="https://github.com/burakberber">github.com/burakberber ↗</a></footer>
+<script>const sample=document.querySelector('#sample'), result=document.querySelector('#result');function run(){const i=sample.selectedIndex;result.textContent='All assigned: 12% • Active only: '+(1200/Number(sample.value)).toFixed(1)+'%' }sample.onchange=run;run()</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check canonical tags and noindex with Python | Burak Berber</title>
+<meta name="description" content="Inspect the HTML returned after redirects and separate accidental exclusions from intentional duplicate-page signals.">
+<link rel="canonical" href="https://burakberber.github.io/canonical-check.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Check canonical tags and noindex with Python | Burak Berber">
+<meta property="og:description" content="Inspect the HTML returned after redirects and separate accidental exclusions from intentional duplicate-page signals."><meta property="og:url" content="https://burakberber.github.io/canonical-check.html">
+<link rel="stylesheet" href="site.css"></head><body>
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Burak Berber</a><nav><a href="./#examples">Examples</a><a href="https://github.com/burakberber">GitHub ↗</a></nav></header>
+<main><article class="article"><div class="eyebrow">04 &nbsp; / &nbsp; Technical SEO · Python</div>
+<h1>Check canonical tags and noindex with Python</h1><p>After a release, a product page might still point at the homepage or carry a staging directive. Compare these sample responses for <code>https://example.org/shop/</code>.</p>
+<div class="demo"><h2>Try a sample</h2><label>Response metadata<select id="sample"><option>Canonical /shop/</option><option>Canonical /</option><option>Robots noindex</option><option>No canonical declared</option></select></label>
+<output id="result" aria-live="polite"></output></div>
+<h2>How it works</h2><pre><code>python3 page_signal.py https://example.org/shop/
+python3 page_signal.py --json https://example.org/</code></pre>
+<p>The commands run in the project directory. Replace the example URL with a trusted public page. Compare the final address after redirects with the canonical link. Check the X-Robots-Tag response header as well as the HTML.</p><p>The examples above are fixtures. The Python tool inspects the initial response without executing JavaScript. Use Search Console to see which canonical Google selected.</p>
+<div class="links"><a href="https://github.com/burakberber/page-signal-check">View page-signal-check on GitHub ↗</a></div></article></main>
+<footer><span>Burak Berber · İzmir</span><a href="https://github.com/burakberber">github.com/burakberber ↗</a></footer>
+<script>const sample=document.querySelector('#sample'), result=document.querySelector('#result');function run(){const i=sample.selectedIndex;result.textContent=['Self-referencing canonical.','Check whether the homepage is the intended canonical.','The robots directive requests exclusion.','No canonical found. Review duplicate URLs.'][i]}sample.onchange=run;run()</script></body></html>

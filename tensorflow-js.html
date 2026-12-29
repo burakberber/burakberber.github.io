@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image classification with TensorFlow.js | Burak Berber</title>
+<meta name="description" content="See why the per-class accuracy and confusion matrix in an MNIST browser demo can show different values.">
+<link rel="canonical" href="https://burakberber.github.io/tensorflow-js.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Image classification with TensorFlow.js | Burak Berber">
+<meta property="og:description" content="See why the per-class accuracy and confusion matrix in an MNIST browser demo can show different values."><meta property="og:url" content="https://burakberber.github.io/tensorflow-js.html">
+<link rel="stylesheet" href="site.css"></head><body>
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Burak Berber</a><nav><a href="./#examples">Examples</a><a href="https://github.com/burakberber">GitHub ↗</a></nav></header>
+<main><article class="article"><div class="eyebrow">05 &nbsp; / &nbsp; Machine learning · JavaScript</div>
+<h1>Image classification with TensorFlow.js</h1><p>A model can show two different accuracy values for the digit seven even if its weights stay fixed. The demo draws separate batches for its two charts. Compare the synthetic counts below.</p>
+<div class="demo"><h2>Try a sample</h2><label>Correctly classified sevens among all actual sevens<select id="sample"><option>Batch A · 46 of 50</option><option>Batch B · 44 of 50</option><option>Both batches · 90 of 100</option></select></label>
+<output id="result" aria-live="polite"></output></div>
+<h2>How it works</h2><pre><code>const [predictions, labels] = doPrediction(model, data)
+const rates = await tfvis.metrics.perClassAccuracy(labels, predictions)
+const matrix = await tfvis.metrics.confusionMatrix(labels, predictions)
+labels.dispose()
+predictions.dispose()</code></pre>
+<p>For a direct comparison, compute predictions once and pass the same label and prediction tensors to both metrics. With rows representing actual labels, the diagonal cell divided by its row total gives recall for that digit.</p><p>The project trains a convolutional neural network in the browser. The counts here illustrate sampling variation and are independent of training results.</p>
+<div class="links"><a href="https://github.com/burakberber/cnn-tensorflow-js">View cnn-tensorflow-js on GitHub ↗</a></div></article></main>
+<footer><span>Burak Berber · İzmir</span><a href="https://github.com/burakberber">github.com/burakberber ↗</a></footer>
+<script>const sample=document.querySelector('#sample'), result=document.querySelector('#result');function run(){const i=sample.selectedIndex;const [a,b]=[[46,50],[44,50],[90,100]][i];result.textContent='Recall for seven: '+a+' / '+b+' = '+(100*a/b)+'%' }sample.onchange=run;run()</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turkish lowercase in JavaScript | Burak Berber</title>
+<meta name="description" content="Compare JavaScript lowercase rules for I, İ and ı when building Turkish search keys.">
+<link rel="canonical" href="https://burakberber.github.io/turkish-lowercase.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Turkish lowercase in JavaScript | Burak Berber">
+<meta property="og:description" content="Compare JavaScript lowercase rules for I, İ and ı when building Turkish search keys."><meta property="og:url" content="https://burakberber.github.io/turkish-lowercase.html">
+<link rel="stylesheet" href="site.css"></head><body>
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Burak Berber</a><nav><a href="./#examples">Examples</a><a href="https://github.com/burakberber">GitHub ↗</a></nav></header>
+<main><article class="article"><div class="eyebrow">06 &nbsp; / &nbsp; Data quality · JavaScript</div>
+<h1>Turkish lowercase in JavaScript</h1><p>The Turkish name <b>IĞDIR</b> contains two uppercase dotless letters. A search for <b>ığdır</b> can miss it when the index uses the wrong case conversion.</p>
+<div class="demo"><h2>Try a sample</h2><label>City name<select id="sample"><option>IĞDIR</option><option>İZMİR</option><option>İSTANBUL</option><option>ANKARA</option></select></label>
+<output id="result" aria-live="polite"></output></div>
+<h2>How it works</h2><pre><code>const key = name.normalize(&#x27;NFC&#x27;)
+  .toLocaleLowerCase(&#x27;tr-TR&#x27;)</code></pre>
+<p>Use the same normalization and locale when indexing a name and when preparing its query. Preserve the original spelling for display. A locale rule that works for Turkish may produce unexpected results for identifiers in another language.</p><p>The repository also includes regression cases for currency strings and calendar dates, plus a CSV fixture for implementations in other languages.</p>
+<div class="links"><a href="https://github.com/burakberber/turkce-veri-testleri">View turkce-veri-testleri on GitHub ↗</a></div></article></main>
+<footer><span>Burak Berber · İzmir</span><a href="https://github.com/burakberber">github.com/burakberber ↗</a></footer>
+<script>const sample=document.querySelector('#sample'), result=document.querySelector('#result');function run(){const i=sample.selectedIndex;const city=sample.value.normalize('NFC');result.textContent='Default: '+city.toLowerCase()+' • Turkish: '+city.toLocaleLowerCase('tr-TR')}sample.onchange=run;run()</script></body></html>

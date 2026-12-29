@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A/B testing with a fixed design budget | Burak Berber</title>
+<meta name="description" content="Compare two ways to shortlist storefront experiments. Change the effort budget and inspect the priority points covered.">
+<link rel="canonical" href="https://burakberber.github.io/ab-testing.html">
+<meta property="og:type" content="website"><meta property="og:title" content="A/B testing with a fixed design budget | Burak Berber">
+<meta property="og:description" content="Compare two ways to shortlist storefront experiments. Change the effort budget and inspect the priority points covered."><meta property="og:url" content="https://burakberber.github.io/ab-testing.html">
+<link rel="stylesheet" href="site.css"></head><body>
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Burak Berber</a><nav><a href="./#examples">Examples</a><a href="https://github.com/burakberber">GitHub ↗</a></nav></header>
+<main><article class="article"><div class="eyebrow">02 &nbsp; / &nbsp; Data science · Experiment design</div>
+<h1>A/B testing with a fixed design budget</h1><p>Should you simplify a page heading or move costs next to the price? In EvoDOM, each tactic has an estimated effort and covers one or more shopper needs. The planner counts each need once.</p>
+<div class="demo"><h2>Try a sample</h2><label>Effort points<select id="sample"><option>5</option><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+<output id="result" aria-live="polite"></output></div>
+<h2>How it works</h2><pre><code>import { plan, defaults } from &#x27;./planner.mjs&#x27;
+const result = plan(defaults, 5)
+console.log(result.score, result.baseline.score)</code></pre>
+<p>With five effort points, the planner covers 23 of 26 points. Picking the strongest immediate gain per unit of effort covers 22. The sample uses precomputed results from the same default priorities as the interactive planner.</p><p>Use the shortlist to choose an experiment. To measure conversion lift, define the primary outcome and sample size before randomly assigning visitors. A click heatmap can suggest a question but cannot establish the answer.</p>
+<div class="links"><a href="https://github.com/burakberber/evodom">View evodom on GitHub ↗</a><a href="/evodom/#library">Open the live planner ↗</a></div></article></main>
+<footer><span>Burak Berber · İzmir</span><a href="https://github.com/burakberber">github.com/burakberber ↗</a></footer>
+<script>const plans=[[0,0],[8,8],[14,11],[17,15],[21,19],[23,22],[26,26],[26,26],[26,26],[26,26],[26,26]];const sample=document.querySelector('#sample'), result=document.querySelector('#result');function run(){const i=sample.selectedIndex;const r=plans[Number(sample.value)];result.textContent='Priority coverage: '+r[0]+' / 26 • Immediate gain: '+r[1]+' / 26' }sample.onchange=run;run()</script></body></html>
