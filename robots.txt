@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Sitemap: https://burakberber.github.io/sitemap.xml
 Sitemap: https://burakberber.github.io/evodom/sitemap.xml
+Sitemap: https://burakberber.github.io/ChatAtlas/sitemap.xml
