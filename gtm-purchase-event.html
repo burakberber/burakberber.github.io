@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="site.css"></head><body>
 <header><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Burak Berber</a><nav><a href="./#examples">Examples</a><a href="https://github.com/burakberber">GitHub ↗</a></nav></header>
 <main><article class="article"><div class="eyebrow">01 &nbsp; / &nbsp; Data engineering · JavaScript</div>
-<h1>Validate a Google Tag Manager purchase event</h1><p>A checkout in Türkiye can display ₺1.234,56 while its data layer sends the number <code>1234.56</code>. To see why type matters, change the JSON value below.</p>
-<div class="demo"><h2>Try a sample</h2><label>Purchase value in the data layer<select id="sample"><option>1234.56</option><option>&quot;1234.56&quot;</option><option>&quot;1.234,56&quot;</option><option>0</option><option>null</option></select></label>
+<h1>Validate purchase values across markets</h1><p>Try a US dollar, euro or yen order. Switch between the numeric amount and the text a shopper sees at checkout to see which value passes the Google Tag Manager check.</p>
+<div class="demo"><h2>Try a sample</h2><label>Order and purchase value<select id="sample"><option value="1234.56">USD · 1234.56</option><option value="&quot;$1,234.56&quot;">USD · &quot;$1,234.56&quot;</option><option value="1234.56">EUR · 1234.56</option><option value="&quot;1.234,56 €&quot;">EUR · &quot;1.234,56 €&quot;</option><option value="12345">JPY · 12345</option><option value="&quot;¥12,345&quot;">JPY · &quot;¥12,345&quot;</option><option>0</option><option>null</option></select></label>
 <output id="result" aria-live="polite"></output></div>
 <h2>How it works</h2><pre><code>const value = event.ecommerce.value
 if (!Number.isFinite(value)) {
@@ -20,4 +20,4 @@ if (!Number.isFinite(value)) {
 <p>A quoted amount is a string, even if it contains only digits. Normalize it where you know the source locale. Guessing the decimal separator later can change revenue by orders of magnitude.</p><p>This example checks one field. The full GTM template also checks transaction IDs, currency codes and items. Verify delivery in your analytics system separately.</p>
 <div class="links"><a href="https://github.com/burakberber/gtm-purchase-validator">View gtm-purchase-validator on GitHub ↗</a></div></article></main>
 <footer><span>Burak Berber · İzmir</span><a href="https://github.com/burakberber">github.com/burakberber ↗</a></footer>
-<script>const sample=document.querySelector('#sample'), result=document.querySelector('#result');function run(){const i=sample.selectedIndex;const x=JSON.parse(sample.value);result.textContent=Number.isFinite(x)?'Value check passed · number '+x:'value must be a finite number' }sample.onchange=run;run()</script></body></html>
+<script>const sample=document.querySelector('#sample'), result=document.querySelector('#result');function run(){const x=JSON.parse(sample.value);result.textContent=Number.isFinite(x)?'Value check passed · number '+x:'value must be a finite number' }sample.onchange=run;run()</script></body></html>
